@@ -18,42 +18,49 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    /* =====================================
-       CHERRY BLOSSOM GENERATOR
-    ===================================== */
+    
+/* =====================================
+   FALLING RUBBER DUCK GENERATOR
+===================================== */
 
-    const blossomContainer = document.getElementById("blossoms");
+const blossomContainer =
+    document.getElementById("blossoms");
 
-    function createBlossom() {
+function createDuck() {
 
-        if (!blossomContainer) return;
+    if (!blossomContainer) return;
 
-        const blossom = document.createElement("div");
+    const duck = document.createElement("div");
 
-        blossom.className = "blossom";
+    duck.className = "duck";
 
-        const size = Math.random() * 20 + 10;
+    // Random duck sizes
+    const size = Math.random() * 20 + 20;
 
-        blossom.style.width = size + "px";
-        blossom.style.height = size + "px";
+    duck.style.fontSize = size + "px";
 
-        blossom.style.left = Math.random() * 100 + "vw";
+    // Random horizontal position
+    duck.style.left = Math.random() * 100 + "vw";
 
-        blossom.style.animationDuration =
-            (Math.random() * 5 + 5) + "s";
+    // Random falling speed
+    duck.style.animationDuration =
+        Math.random() * 5 + 5 + "s";
 
-        blossom.style.opacity = Math.random();
+    // Random transparency
+    duck.style.opacity = Math.random() * 0.5 + 0.5;
 
-        blossomContainer.appendChild(blossom);
+    // Rubber duck character
+    duck.textContent = "🦆";
 
-        setTimeout(() => {
-            blossom.remove();
-        }, 11000);
-    }
+    blossomContainer.appendChild(duck);
 
-    if (blossomContainer) {
-        setInterval(createBlossom, 500);
-    }
+    setTimeout(() => {
+        duck.remove();
+    }, 11000);
+}
+
+// Generate falling ducks
+setInterval(createDuck, 500);
 
 
     /* =====================================

@@ -1679,3 +1679,81 @@ to{
     }
 
 }
+
+
+/* =====================================
+   RUBBER DUCK YELLOW THEME
+===================================== */
+
+:root {
+    --primary: #FFD93D;
+    --secondary: #FFC928;
+    --background: #FFF9DB;
+    --card: #FFFDF2;
+    --text: #594515;
+    --accent: #FFB703;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+/* Headings */
+h1, h2, h3 {
+    color: #D99B00;
+}
+
+/* Buttons */
+button {
+    background: var(--primary);
+    color: #594515;
+    border: none;
+    border-radius: 25px;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+}
+
+/* Cards */
+.card,
+.letter-box {
+    background: var(--card);
+    border: 2px solid #FFE58A;
+    border-radius: 20px;
+}
+
+/* Links */
+a {
+    color: #D99B00;
+}
+
+/* Falling rubber ducks */
+.duck {
+    position: fixed;
+    top: -60px;
+    z-index: 999;
+    pointer-events: none;
+    user-select: none;
+    animation: duckFall linear forwards;
+}
+
+@keyframes duckFall {
+    0% {
+        transform: translateY(-60px) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(50vh) rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+

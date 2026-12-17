@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const heart = document.createElement("div");
         heart.className = "heart";
-        heart.textContent = "💛";
+        heart.textContent = "🐤";
         heart.style.left = `${event.clientX}px`;
         heart.style.top = `${event.clientY}px`;
 

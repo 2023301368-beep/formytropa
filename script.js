@@ -1,8 +1,6 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-
-    console.log("❤️ Mika Ella Website initializing...");
-
+    console.log("💛 Mika Ella Website initializing...");
 
     /* =====================================
        CURSOR GLOW
@@ -11,57 +9,46 @@ document.addEventListener("DOMContentLoaded", () => {
     const glow = document.getElementById("cursorGlow");
 
     if (glow) {
-        document.addEventListener("mousemove", (e) => {
-            glow.style.left = e.clientX + "px";
-            glow.style.top = e.clientY + "px";
+        document.addEventListener("mousemove", (event) => {
+            glow.style.left = `${event.clientX}px`;
+            glow.style.top = `${event.clientY}px`;
         });
     }
 
+    /* =====================================
+       FALLING RUBBER DUCKS
+    ===================================== */
 
-    
-/* =====================================
-   FALLING RUBBER DUCK GENERATOR
-===================================== */
+    const duckContainer = document.getElementById("blossoms");
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-const blossomContainer =
-    document.getElementById("blossoms");
+    function createDuck() {
+        if (!duckContainer || prefersReducedMotion) return;
 
-function createDuck() {
+        const duck = document.createElement("div");
+        duck.className = "duck";
+        duck.textContent = "🦆";
+        duck.setAttribute("aria-hidden", "true");
 
-    if (!blossomContainer) return;
+        const size = Math.random() * 18 + 22;
+        const duration = Math.random() * 5 + 7;
 
-    const duck = document.createElement("div");
+        duck.style.left = `${Math.random() * 100}vw`;
+        duck.style.fontSize = `${size}px`;
+        duck.style.animationDuration = `${duration}s`;
+        duck.style.opacity = `${Math.random() * 0.4 + 0.6}`;
 
-    duck.className = "duck";
+        duckContainer.appendChild(duck);
 
-    // Random duck sizes
-    const size = Math.random() * 20 + 20;
+        window.setTimeout(() => duck.remove(), duration * 1000 + 500);
+    }
 
-    duck.style.fontSize = size + "px";
-
-    // Random horizontal position
-    duck.style.left = Math.random() * 100 + "vw";
-
-    // Random falling speed
-    duck.style.animationDuration =
-        Math.random() * 5 + 5 + "s";
-
-    // Random transparency
-    duck.style.opacity = Math.random() * 0.5 + 0.5;
-
-    // Rubber duck character
-    duck.textContent = "🦆";
-
-    blossomContainer.appendChild(duck);
-
-    setTimeout(() => {
-        duck.remove();
-    }, 11000);
-}
-
-// Generate falling ducks
-setInterval(createDuck, 500);
-
+    if (duckContainer && !prefersReducedMotion) {
+        createDuck();
+        window.setInterval(createDuck, 900);
+    }
 
     /* =====================================
        SCROLL REVEAL
@@ -71,41 +58,30 @@ setInterval(createDuck, 500);
         "#gallery, #promise, #ending"
     );
 
-    function reveal() {
-
+    function revealSections() {
         sections.forEach((section) => {
-
             const position = section.getBoundingClientRect().top;
 
-            if (position < window.innerHeight - 150) {
+            if (position < window.innerHeight - 100) {
                 section.classList.add("show");
             }
-
         });
-
     }
 
-    window.addEventListener("scroll", reveal);
-
-    reveal();
-
+    window.addEventListener("scroll", revealSections, { passive: true });
+    revealSections();
 
     /* =====================================
-       LOVE LETTER OPENING
+       LOVE LETTER
     ===================================== */
 
     const letterBox = document.querySelector(".letter-box");
 
     if (letterBox) {
-
         letterBox.addEventListener("click", () => {
-
             letterBox.classList.toggle("open");
-
         });
-
     }
-
 
     /* =====================================
        MUSIC PLAYER
@@ -115,46 +91,37 @@ setInterval(createDuck, 500);
     const musicButton = document.getElementById("musicButton");
 
     if (music && musicButton) {
-
         musicButton.addEventListener("click", async () => {
-
             try {
-
                 if (music.paused) {
-
                     await music.play();
 
-                    musicButton.innerHTML = "⏸️ Playing";
+                    musicButton.textContent = "⏸️ Playing";
                     musicButton.classList.add("playing");
-
                 } else {
-
                     music.pause();
 
-                    musicButton.innerHTML = "🎵 A Song for You";
+                    musicButton.textContent = "🎵 A Song for You";
                     musicButton.classList.remove("playing");
-
                 }
-
             } catch (error) {
-
                 console.error("Music playback error:", error);
-
-                musicButton.innerHTML = "⚠️ Music unavailable";
-
+                musicButton.textContent = "⚠️ Music unavailable";
             }
-
         });
 
         music.addEventListener("ended", () => {
-
-            musicButton.innerHTML = "🎵 A Song for You";
+            musicButton.textContent = "🎵 A Song for You";
             musicButton.classList.remove("playing");
-
         });
 
+        music.addEventListener("pause", () => {
+            if (musicButton.textContent === "⏸️ Playing") {
+                musicButton.textContent = "🎵 A Song for You";
+                musicButton.classList.remove("playing");
+            }
+        });
     }
-
 
     /* =====================================
        HERO TYPEWRITER
@@ -162,129 +129,102 @@ setInterval(createDuck, 500);
 
     const title = document.querySelector(".hero h1");
 
-    if (title) {
-
+    if (title && !prefersReducedMotion) {
         const originalText = title.textContent.trim();
 
         title.textContent = "";
-
         let index = 0;
 
         function typeWriter() {
-
             if (index < originalText.length) {
-
                 title.textContent += originalText.charAt(index);
-
                 index++;
-
-                setTimeout(typeWriter, 120);
-
+                window.setTimeout(typeWriter, 100);
             }
-
         }
 
         typeWriter();
-
     }
-
 
     /* =====================================
        IMAGE VIEWER
     ===================================== */
 
-    const images = document.querySelectorAll(".gallery img");
+    const galleryImages = document.querySelectorAll(".gallery img");
 
-    images.forEach((image) => {
+    galleryImages.forEach((image) => {
+        image.style.cursor = "pointer";
 
         image.addEventListener("click", () => {
+            // Close an existing viewer before opening another.
+            document.querySelector(".imageViewer")?.remove();
 
             const viewer = document.createElement("div");
-
             viewer.className = "imageViewer";
 
             const bigImage = document.createElement("img");
-
             bigImage.src = image.src;
             bigImage.alt = image.alt || "Memory photo";
 
             viewer.appendChild(bigImage);
-
             document.body.appendChild(viewer);
 
+            viewer.addEventListener("click", () => viewer.remove());
+
+            // Allow Escape to close the image viewer.
+            function closeOnEscape(event) {
+                if (event.key === "Escape") {
+                    viewer.remove();
+                    document.removeEventListener("keydown", closeOnEscape);
+                }
+            }
+
+            document.addEventListener("keydown", closeOnEscape);
+
             viewer.addEventListener("click", () => {
-                viewer.remove();
-            });
-
+                document.removeEventListener("keydown", closeOnEscape);
+            }, { once: true });
         });
-
     });
 
-
     /* =====================================
-       SPARKLE EFFECT
+       SPARKLE AND HEART CLICK EFFECTS
     ===================================== */
 
-    document.addEventListener("click", (e) => {
+    document.addEventListener("click", (event) => {
+        // Don't create effects when clicking the image viewer background.
+        if (event.target.closest(".imageViewer")) return;
 
         const sparkle = document.createElement("div");
-
         sparkle.className = "sparkle";
-
-        sparkle.style.left = e.clientX + "px";
-        sparkle.style.top = e.clientY + "px";
+        sparkle.style.left = `${event.clientX}px`;
+        sparkle.style.top = `${event.clientY}px`;
 
         document.body.appendChild(sparkle);
-
-        setTimeout(() => {
-            sparkle.remove();
-        }, 1000);
-
-    });
-
-
-    /* =====================================
-       HEART CLICK EFFECT
-    ===================================== */
-
-    document.addEventListener("click", (e) => {
+        window.setTimeout(() => sparkle.remove(), 1000);
 
         const heart = document.createElement("div");
-
         heart.className = "heart";
-
-        heart.innerHTML = "❤️";
-
-        heart.style.left = e.clientX + "px";
-        heart.style.top = e.clientY + "px";
+        heart.textContent = "💛";
+        heart.style.left = `${event.clientX}px`;
+        heart.style.top = `${event.clientY}px`;
 
         document.body.appendChild(heart);
-
-        setTimeout(() => {
-            heart.remove();
-        }, 2000);
-
+        window.setTimeout(() => heart.remove(), 2000);
     });
-
 
     /* =====================================
        SECRET MESSAGE
     ===================================== */
 
     const secretButton = document.getElementById("secretButton");
-
     const secretMessage = document.getElementById("secretMessage");
 
     if (secretButton && secretMessage) {
-
         secretButton.addEventListener("click", () => {
-
             secretMessage.classList.toggle("show");
-
         });
-
     }
-
 
     /* =====================================
        OPENING LOADER
@@ -292,22 +232,21 @@ setInterval(createDuck, 500);
 
     const loader = document.querySelector(".loader");
 
-    if (loader) {
+    function hideLoader() {
+        if (!loader) return;
 
-        window.addEventListener("load", () => {
-
-            setTimeout(() => {
-
-                loader.classList.add("hide");
-
-            }, 2500);
-
-        });
-
+        window.setTimeout(() => {
+            loader.classList.add("hide");
+        }, 1500);
     }
 
+    if (loader) {
+        if (document.readyState === "complete") {
+            hideLoader();
+        } else {
+            window.addEventListener("load", hideLoader, { once: true });
+        }
+    }
 
-    console.log("❤️Website loaded successfully!");
-
+    console.log("💛 Website loaded successfully!");
 });
-

@@ -1,1759 +1,766 @@
-/* ===========================
-   RESET
-=========================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
+/* =========================================
+   FOR MY BABY — BABY CHICK THEME 🐤
+   ========================================= */
 
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-
-    font-family:'Poppins',sans-serif;
-
-    color:white;
-
-    overflow-x:hidden;
-
-    background:#0f0b14;
-
-}
-
-/* ===========================
-   ANIMATED BACKGROUND
-=========================== */
-
-body::before{
-
-    content:"";
-
-    position:fixed;
-
-    inset:0;
-
-    background:
-
-    radial-gradient(circle at top left,#ffb6d555,transparent 45%),
-    radial-gradient(circle at bottom right,#ffd6eb55,transparent 40%),
-    linear-gradient(135deg,#2c1735,#5c2d5f,#ffb7d5);
-
-    background-size:250% 250%;
-
-    animation:bgMove 20s ease infinite;
-
-    z-index:-5;
-
-}
-
-@keyframes bgMove{
-
-0%{
-background-position:0% 50%;
-}
-
-50%{
-background-position:100% 50%;
-}
-
-100%{
-background-position:0% 50%;
-}
-
-}
-
-/* ===========================
-   CURSOR GLOW
-=========================== */
-
-#cursorGlow{
-
-position:fixed;
-
-width:300px;
-
-height:300px;
-
-border-radius:50%;
-
-background:radial-gradient(circle,
-rgba(255,255,255,.18),
-transparent 70%);
-
-pointer-events:none;
-
-transform:translate(-50%,-50%);
-
-z-index:-2;
-
-filter:blur(20px);
-
-}
-
-/* ===========================
-   NAVBAR
-=========================== */
-
-nav{
-
-position:fixed;
-
-top:25px;
-
-left:50%;
-
-transform:translateX(-50%);
-
-width:min(92%,1100px);
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-padding:18px 30px;
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(18px);
-
-border:1px solid rgba(255,255,255,.12);
-
-border-radius:999px;
-
-z-index:999;
-
-}
-
-nav h2{
-
-font-size:26px;
-
-}
-
-nav ul{
-
-display:flex;
-
-gap:35px;
-
-list-style:none;
-
-}
-
-nav a{
-
-color:white;
-
-text-decoration:none;
-
-transition:.3s;
-
-}
-
-nav a:hover{
-
-color:#ffd6eb;
-
-}
-
-/* ===========================
-   SECTIONS
-=========================== */
-
-section{
-
-min-height:100vh;
-
-padding:120px 10%;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-flex-direction:column;
-
-}
-
-/* ===========================
-   HERO
-=========================== */
-
-.hero{
-
-text-align:center;
-
-}
-
-.hero h1{
-
-font-size:clamp(60px,9vw,110px);
-
-font-weight:800;
-
-line-height:1;
-
-margin-bottom:20px;
-
-}
-
-.hero p{
-
-font-size:24px;
-
-max-width:650px;
-
-line-height:1.8;
-
-opacity:.9;
-
-}
-
-.hero a{
-
-margin-top:45px;
-
-display:inline-block;
-
-padding:18px 42px;
-
-border-radius:999px;
-
-text-decoration:none;
-
-background:white;
-
-color:#ff4f9c;
-
-font-weight:700;
-
-transition:.35s;
-
-box-shadow:0 20px 45px rgba(0,0,0,.2);
-
-}
-
-.hero a:hover{
-
-transform:translateY(-6px) scale(1.05);
-
-}
-
-.scroll{
-
-margin-top:70px;
-
-font-size:40px;
-
-animation:bounce 2s infinite;
-
-}
-
-@keyframes bounce{
-
-0%,100%{
-
-transform:translateY(0);
-
-}
-
-50%{
-
-transform:translateY(15px);
-
-}
-
-}
-
-
-/* ===========================
-   TITLES
-=========================== */
-
-section h2{
-
-font-size:60px;
-
-margin-bottom:50px;
-
-text-align:center;
-
-}
-
-/* ===========================
-   GALLERY
-=========================== */
-
-#gallery{
-
-    text-align:center;
-
-}
-
-
-.gallery{
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    flex-wrap:wrap;
-
-    gap:40px;
-
-}
-
-
-.gallery img{
-
-    width:280px;
-
-    height:360px;
-
-    object-fit:cover;
-
-    border-radius:20px;
-
-    padding:12px;
-
-    background:white;
-
-    box-shadow:
-
-    0 25px 50px rgba(0,0,0,.25);
-
-    transform:rotate(-3deg);
-
-    transition:.5s;
-
-}
-
-
-.gallery img:nth-child(2){
-
-    transform:rotate(4deg);
-
-}
-
-
-.gallery img:nth-child(3){
-
-    transform:rotate(-2deg);
-
-}
-
-
-.gallery img:hover{
-
-    transform:
-
-    translateY(-20px)
-
-    scale(1.08)
-
-    rotate(0deg);
-
-    box-shadow:
-
-    0 35px 70px rgba(0,0,0,.35);
-
-}
-
-
-/* ===========================
-   PROMISE SECTION
-=========================== */
-
-
-#promise{
-
-    text-align:center;
-
-}
-
-
-#promise p{
-
-    max-width:800px;
-
-    font-size:28px;
-
-    line-height:2;
-
-    background:
-
-    rgba(255,255,255,.08);
-
-    backdrop-filter:blur(20px);
-
-    border:
-
-    1px solid rgba(255,255,255,.15);
-
-    padding:50px;
-
-    border-radius:35px;
-
-}
-
-
-/* ===========================
-   ENDING SECTION
-=========================== */
-
-
-#ending{
-
-    text-align:center;
-
-}
-
-
-#ending h1{
-
-    font-size:clamp(55px,8vw,100px);
-
-    background:
-
-    linear-gradient(
-
-    90deg,
-
-    #fff,
-
-    #ffd1e6,
-
-    #fff
-
-    );
-
-    background-clip:text;
-
-    -webkit-background-clip:text;
-
-    color:transparent;
-
-    animation:textGlow 4s infinite;
-
-}
-
-
-#ending p{
-
-    margin-top:30px;
-
-    font-size:28px;
-
-}
-
-
-@keyframes textGlow{
-
-
-0%,100%{
-
-filter:drop-shadow(0 0 10px #ffb6d9);
-
-}
-
-
-50%{
-
-filter:drop-shadow(0 0 35px #fff);
-
-}
-
-
-}
-
-
-/* ===========================
-   MUSIC BUTTON
-=========================== */
-
-
-#musicButton{
-
-    margin-top:50px;
-
-    margin-bottom:50px;
-
-    width:220px;
-
-    height:220px;
-
-    border-radius:50%;
-
-    border:none;
-
-    cursor:pointer;
-
-    font-size:35px;
-
-    color:white;
-
-    background:
-
-    rgba(255,255,255,.15);
-
-    backdrop-filter:blur(20px);
-
-    border:
-
-    1px solid rgba(255,255,255,.2);
-
-    transition:.4s;
-
-}
-
-
-#musicButton:hover{
-
-    transform:
-
-    scale(1.15)
-
-    rotate(10deg);
-
-    background:
-
-    rgba(255,255,255,.3);
-
-}
-
-
-
-/* ===========================
-   CHERRY BLOSSOMS
-=========================== */
-
-
-.blossom{
-
-    position:fixed;
-
-    top:-50px;
-
-    width:25px;
-
-    height:25px;
-
-    background:#ffc1dc;
-
-    border-radius:
-
-    100% 0 100% 0;
-
-    opacity:.8;
-
-    animation:
-
-    fall linear infinite;
-
-    z-index:-1;
-
-}
-
-
-@keyframes fall{
-
-
-0%{
-
-transform:
-
-translateY(-10vh)
-
-rotate(0deg);
-
-}
-
-
-100%{
-
-transform:
-
-translateY(120vh)
-
-rotate(720deg);
-
-}
-
-
-}
-
-
-
-/* ===========================
-   SCROLL ANIMATION
-=========================== */
-
-
-section.fade{
-
-    opacity:0;
-
-    transform:translateY(80px);
-
-    transition:
-
-    opacity 1s ease,
-
-    transform 1s ease;
-
-}
-
-
-section.fade.show{
-
-    opacity:1;
-
-    transform:translateY(0);
-
-}
-
-
-
-/* ===========================
-   MOBILE DESIGN
-=========================== */
-
-
-@media(max-width:768px){
-
-
-nav{
-
-    padding:15px 20px;
-
-}
-
-
-nav ul{
-
-    display:none;
-
-}
-
-
-.hero h1{
-
-    font-size:55px;
-
-}
-
-
-.hero p{
-
-    font-size:18px;
-
-}
-
-
-.envelope{
-
-    width:320px;
-
-    height:220px;
-
-}
-
-
-.paper{
-
-    width:290px;
-
-    height:380px;
-
-}
-
-
-.gallery img{
-
-    width:90%;
-
-    height:auto;
-
-}
-
-
-#promise p{
-
-    font-size:20px;
-
-    padding:30px;
-
-}
-
-
-section h2{
-
-    font-size:42px;
-
-}
-
-
-}
-
-
-
-/* ===========================
-   SELECTION EFFECT
-=========================== */
-
-
-::selection{
-
-background:#ff8fc1;
-
-color:white;
-
-}
-
-
-
-/* =====================================
-   SPARKLES
-===================================== */
-
-
-.sparkle{
-
-    position:fixed;
-
-    width:8px;
-
-    height:8px;
-
-    background:white;
-
-    border-radius:50%;
-
-    pointer-events:none;
-
-    animation:sparkleFade 1s forwards;
-
-}
-
-
-@keyframes sparkleFade{
-
-
-0%{
-
-    transform:
-
-    scale(1);
-
-    opacity:1;
-
-}
-
-
-100%{
-
-
-    transform:
-
-    translateY(-50px)
-
-    scale(0);
-
-    opacity:0;
-
-
-}
-
-
-}
-
-
-
-
-/* =====================================
-   HEART PARTICLES
-===================================== */
-
-
-.heart{
-
-    position:fixed;
-
-    color:#ff7eb3;
-
-    font-size:25px;
-
-    pointer-events:none;
-
-    animation:
-
-    heartFloat 2s ease forwards;
-
-}
-
-
-@keyframes heartFloat{
-
-
-0%{
-
-    transform:
-
-    translateY(0)
-
-    scale(1);
-
-    opacity:1;
-
-}
-
-
-100%{
-
-
-    transform:
-
-    translateY(-150px)
-
-    scale(1.8);
-
-    opacity:0;
-
-}
-
-
-}
-
-
-
-
-
-/* =====================================
-   IMAGE POPUP
-===================================== */
-
-
-.imageViewer{
-
-    position:fixed;
-
-    inset:0;
-
-    background:
-
-    rgba(0,0,0,.75);
-
-    backdrop-filter:blur(15px);
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    z-index:2000;
-
-}
-
-
-
-.imageViewer img{
-
-
-    max-width:85%;
-
-    max-height:85%;
-
-    border-radius:25px;
-
-    box-shadow:
-
-    0 30px 80px rgba(0,0,0,.5);
-
-    animation:
-
-    imageOpen .5s ease;
-
-
-}
-
-
-@keyframes imageOpen{
-
-
-from{
-
-    transform:scale(.7);
-
-    opacity:0;
-
-}
-
-
-to{
-
-    transform:scale(1);
-
-    opacity:1;
-
-}
-
-
-}
-
-/* =====================================
-   REALISTIC CHERRY BLOSSOM STYLE
-===================================== */
-
-
-.blossom{
-
-    background:#ffb7d5;
-
-    box-shadow:
-
-    0 0 15px rgba(255,183,213,.8);
-
-    transform:
-
-    rotate(45deg);
-
-}
-
-
-.blossom::before,
-.blossom::after{
-
-    content:"";
-
-    position:absolute;
-
-    width:100%;
-
-    height:100%;
-
-    background:#ffb7d5;
-
-    border-radius:100% 0 100% 0;
-
-}
-
-
-.blossom::before{
-
-    transform:
-
-    translate(-50%,0);
-
-}
-
-
-.blossom::after{
-
-    transform:
-
-    translate(0,-50%);
-
-}
-
-
-
-
-
-/* =====================================
-   MUSIC BUTTON ANIMATION
-===================================== */
-
-
-#musicButton.playing{
-
-    animation:
-
-    musicPulse 1.5s infinite;
-
-}
-
-
-
-@keyframes musicPulse{
-
-
-0%{
-
-    box-shadow:
-
-    0 0 0 0 rgba(255,190,220,.7);
-
-}
-
-
-70%{
-
-    box-shadow:
-
-    0 0 0 30px rgba(255,190,220,0);
-
-}
-
-
-100%{
-
-    box-shadow:
-
-    0 0 0 0 rgba(255,190,220,0);
-
-}
-
-
-}
-
-
-
-
-
-/* =====================================
-   SECRET MESSAGE
-===================================== */
-
-
-.secret{
-
-    margin-top:80px;
-
-    text-align:center;
-
-}
-
-
-
-.secret button{
-
-    padding:18px 35px;
-
-    border:none;
-
-    border-radius:999px;
-
-    cursor:pointer;
-
-    font-size:18px;
-
-    background:
-
-    linear-gradient(
-    135deg,
-    #ff9fcf,
-    #ffd6e8
-    );
-
-    color:white;
-
-    transition:.4s;
-
-}
-
-
-.secret button:hover{
-
-    transform:
-
-    scale(1.1);
-
-}
-
-
-
-.secretMessage{
-
-    max-width:700px;
-
-    margin-top:30px;
-
-    font-size:28px;
-
-    line-height:2;
-
-    opacity:0;
-
-    transform:
-
-    translateY(30px);
-
-    transition:
-
-    .8s;
-
-}
-
-
-
-.secretMessage.show{
-
-    opacity:1;
-
-    transform:
-
-    translateY(0);
-
-}
-
-
-
-
-
-/* =====================================
-   CINEMATIC ENDING
-===================================== */
-
-
-#ending{
-
-    position:relative;
-
-    overflow:hidden;
-
-}
-
-
-#ending::before{
-
-    content:"";
-
-    position:absolute;
-
-    width:500px;
-
-    height:500px;
-
-    background:
-
-    radial-gradient(
-
-    circle,
-
-    rgba(255,200,230,.35),
-
-    transparent
-
-    );
-
-
-    animation:
-
-    glowMove 8s infinite alternate;
-
-}
-
-
-
-@keyframes glowMove{
-
-
-from{
-
-    transform:
-
-    translate(-200px,-100px);
-
-}
-
-
-to{
-
-    transform:
-
-    translate(200px,100px);
-
-}
-
-
-}
-
-/* =====================================
-   OPENING SCREEN
-===================================== */
-
-
-.loader{
-
-    position:fixed;
-
-    inset:0;
-
-    background:
-
-    linear-gradient(
-    135deg,
-    #ffb6d9,
-    #ffddee,
-    #c58cff
-    );
-
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-    z-index:5000;
-
-    transition:
-
-    opacity 1.5s ease,
-
-    visibility 1.5s;
-
-}
-
-
-
-.loader h1{
-
-    font-size:50px;
-
-    margin-top:25px;
-
-}
-
-
-
-.loader p{
-
-    font-size:25px;
-
-    opacity:.9;
-
-}
-
-
-
-.loader-heart{
-
-    font-size:100px;
-
-    filter:drop-shadow(0 0 20px rgba(255,255,255,.5));
-
-    animation:
-    heartBeat 1.5s ease-in-out infinite;
-
-}
-
-
-
-@keyframes heartBeat{
-
-    0%,100%{
-
-        transform:scale(1);
-
-    }
-
-
-    50%{
-
-        transform:scale(1.15);
-
-    }
-
-}
-
-
-
-.loader.hide{
-
-    opacity:0;
-
-    visibility:hidden;
-
-}
-
-/* ===============================
-   NEW LOVE LETTER
-================================ */
-
-
-.letter-box{
-
-    width:420px;
-
-    min-height:300px;
-
-    position:relative;
-
-    cursor:pointer;
-
-}
-
-
-.letter-cover{
-
-    position:absolute;
-
-    inset:0;
-
-    background:
-
-    linear-gradient(
-        135deg,
-        #ffb6d9,
-        #ff8fbd
-    );
-
-    border-radius:25px;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    flex-direction:column;
-
-    font-size:45px;
-
-    z-index:2;
-
-    transition:1s;
-
-}
-
-
-.letter-content{
-
-    background:white;
-
-    color:#444;
-
-    padding:40px;
-
-    border-radius:25px;
-
-    opacity:0;
-
-    transform:translateY(30px);
-
-    transition:1s;
-
-}
-
-
-.letter-content h2{
-
-    color:#ff5fa5;
-
-}
-
-
-.letter-content p{
-
-    line-height:1.8;
-
-    font-size:16px;
-
-}
-
-
-
-/* OPEN STATE */
-
-.letter-box.open .letter-cover{
-
-    transform:
-
-    translateY(-170px);
-
-    opacity:0;
-
-}
-
-
-.letter-box.open .letter-content{
-
-    opacity:1;
-
-    transform:translateY(0);
-
-}
-
-/* =====================================
-   MOBILE OPTIMIZATION
-===================================== */
-
-@media (max-width: 768px){
-
-    body{
-        overflow-x:hidden;
-    }
-
-
-    /* NAVBAR */
-
-    nav{
-
-        width:90%;
-
-        padding:12px 18px;
-
-        top:15px;
-
-    }
-
-
-    nav h2{
-
-        font-size:20px;
-
-    }
-
-
-    nav ul{
-
-        display:none;
-
-    }
-
-
-
-    /* SECTIONS */
-
-    section{
-
-        padding:100px 20px;
-
-        min-height:auto;
-
-    }
-
-
-
-    /* HERO */
-
-    .hero h1{
-
-        font-size:48px;
-
-        line-height:1.1;
-
-    }
-
-
-    .hero p{
-
-        font-size:17px;
-
-        line-height:1.6;
-
-    }
-
-
-    .hero a{
-
-        padding:15px 30px;
-
-        font-size:15px;
-
-    }
-
-
-
-    /* LOVE LETTER */
-
-    .letter-box{
-
-        width:90%;
-
-        max-width:380px;
-
-        min-height:250px;
-
-    }
-
-
-    .letter-cover{
-
-        font-size:35px;
-
-        text-align:center;
-
-    }
-
-
-    .letter-content{
-
-        padding:25px;
-
-        width:100%;
-
-    }
-
-
-    .letter-content h2{
-
-        font-size:28px;
-
-    }
-
-
-    .letter-content p{
-
-        font-size:14px;
-
-        line-height:1.7;
-
-    }
-
-
-    /* PREVENT LETTER OVERFLOW */
-
-    .letter-box.open .letter-cover{
-
-        transform:translateY(-120px);
-
-    }
-
-
-
-    /* TITLES */
-
-    section h2{
-
-        font-size:38px;
-
-        margin-bottom:30px;
-
-    }
-
-
-
-    /* GALLERY */
-
-    .gallery{
-
-        flex-direction:column;
-
-        gap:30px;
-
-    }
-
-
-    .gallery img{
-
-        width:90%;
-
-        height:auto;
-
-        max-height:400px;
-
-    }
-
-
-
-    /* PROMISE */
-
-    #promise p{
-
-        font-size:18px;
-
-        padding:25px;
-
-        line-height:1.8;
-
-    }
-
-
-
-    /* ENDING */
-
-    #ending h1{
-
-        font-size:50px;
-
-    }
-
-
-    #ending p{
-
-        font-size:20px;
-
-    }
-
-
-
-    /* MUSIC BUTTON */
-
-    #musicButton{
-
-        width:75px;
-
-        height:75px;
-
-        font-size:28px;
-
-        margin-top:35px;
-
-    }
-
-
-
-    /* SECRET BUTTON */
-
-    .secret{
-
-        margin-top:40px;
-
-    }
-
-
-    .secret button{
-
-        width:90%;
-
-        font-size:15px;
-
-        padding:15px 20px;
-
-    }
-
-
-    .secretMessage{
-
-        font-size:18px;
-
-        line-height:1.8;
-
-    }
-
-
-}
-
-/* =====================================
-   MOBILE LOADER FIX
-===================================== */
-
-@media (max-width:768px){
-
-    .loader{
-
-        padding:20px;
-
-        text-align:center;
-
-    }
-
-
-    .loader-heart{
-
-        font-size:70px;
-
-    }
-
-
-    .loader h1{
-
-        font-size:32px;
-
-        line-height:1.2;
-
-        margin-top:20px;
-
-    }
-
-
-    .loader p{
-
-        font-size:18px;
-
-        margin-top:10px;
-
-    }
-
-}
-
-
-/* =====================================
-   RUBBER DUCK YELLOW THEME
-===================================== */
-
+/* 1. THEME + RESET */
 :root {
     --primary: #FFD93D;
-    --secondary: #FFC928;
+    --primary-dark: #F4B400;
+    --secondary: #FFF0A6;
     --background: #FFF9DB;
-    --card: #FFFDF2;
+    --surface: rgba(255, 255, 255, 0.82);
+    --surface-solid: #FFFDF2;
     --text: #594515;
+    --muted: #806A35;
     --accent: #FFB703;
+    --border: #FFE58A;
+    --shadow: 0 18px 45px rgba(157, 117, 0, 0.16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: var(--background);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
     color: var(--text);
+    background: var(--background);
 }
 
-/* Headings */
-h1, h2, h3 {
-    color: #D99B00;
+/* 2. ANIMATED SUNSHINE BACKGROUND */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 12% 15%, rgba(255, 217, 61, .42), transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(255, 183, 3, .22), transparent 38%),
+        linear-gradient(135deg, #FFF9DB, #FFF1A8, #FFFDF2, #FFE78A);
+    background-size: 250% 250%;
+    animation: bgMove 20s ease infinite;
 }
 
-/* Buttons */
-button {
+@keyframes bgMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 3. CURSOR GLOW */
+#cursorGlow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 217, 61, .28), transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: -2;
+    filter: blur(20px);
+}
+
+/* 4. NAVIGATION */
+nav {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 1100px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 30px;
+    background: rgba(255, 253, 242, .82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(244, 180, 0, .25);
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(157, 117, 0, .12);
+    z-index: 999;
+}
+
+nav h2 {
+    color: #B77B00;
+    font-size: 26px;
+}
+
+nav ul {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--primary-dark);
+}
+
+/* 5. PAGE SECTIONS */
+section {
+    min-height: 100vh;
+    padding: 120px 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+section h2 {
+    color: #B77B00;
+    font-size: 60px;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+/* 6. HERO */
+.hero {
+    text-align: center;
+}
+
+.hero h1 {
+    color: #C58A00;
+    font-size: clamp(60px, 9vw, 110px);
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 20px;
+    text-shadow: 0 5px 0 rgba(255, 255, 255, .65);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 24px;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.hero a {
+    margin-top: 45px;
+    display: inline-block;
+    padding: 18px 42px;
+    border-radius: 999px;
+    text-decoration: none;
     background: var(--primary);
     color: #594515;
-    border: none;
-    border-radius: 25px;
-    padding: 12px 24px;
-    cursor: pointer;
-    transition: 0.3s ease;
+    font-weight: 700;
+    transition: .35s;
+    box-shadow: 0 12px 28px rgba(210, 153, 0, .24);
 }
 
-button:hover {
-    background: var(--secondary);
-    transform: translateY(-3px);
+.hero a:hover {
+    transform: translateY(-6px) scale(1.05);
+    background: #FFE77A;
 }
 
-/* Cards */
-.card,
-.letter-box {
-    background: var(--card);
-    border: 2px solid #FFE58A;
+.scroll {
+    margin-top: 70px;
+    font-size: 40px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(15px); }
+}
+
+/* 7. GALLERY */
+#gallery {
+    text-align: center;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.gallery img {
+    width: 280px;
+    height: 360px;
+    object-fit: cover;
     border-radius: 20px;
+    padding: 12px;
+    background: #FFFDF2;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow);
+    transform: rotate(-3deg);
+    transition: .5s;
 }
 
-/* Links */
-a {
-    color: #D99B00;
+.gallery img:nth-child(2) {
+    transform: rotate(4deg);
 }
 
-/* Falling rubber ducks */
-.duck {
+.gallery img:nth-child(3) {
+    transform: rotate(-2deg);
+}
+
+.gallery img:hover {
+    transform: translateY(-20px) scale(1.08) rotate(0deg);
+    box-shadow: 0 28px 60px rgba(157, 117, 0, .25);
+}
+
+/* 8. PROMISE */
+#promise {
+    text-align: center;
+}
+
+#promise p {
+    max-width: 800px;
+    font-size: 28px;
+    line-height: 2;
+    color: var(--text);
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid var(--border);
+    padding: 50px;
+    border-radius: 35px;
+    box-shadow: var(--shadow);
+}
+
+/* 9. ENDING */
+#ending {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+#ending::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(255, 217, 61, .35), transparent 70%);
+    animation: glowMove 8s infinite alternate;
+    pointer-events: none;
+}
+
+#ending h1 {
+    position: relative;
+    font-size: clamp(55px, 8vw, 100px);
+    background: linear-gradient(90deg, #B77B00, #F4B400, #D99B00);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: textGlow 4s infinite;
+}
+
+#ending p {
+    position: relative;
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 28px;
+}
+
+@keyframes textGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px rgba(255, 217, 61, .55));
+    }
+    50% {
+        filter: drop-shadow(0 0 22px rgba(244, 180, 0, .45));
+    }
+}
+
+@keyframes glowMove {
+    from { transform: translate(-200px, -100px); }
+    to { transform: translate(200px, 100px); }
+}
+
+/* 10. MUSIC BUTTON */
+#musicButton {
+    margin: 50px 0;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 3px solid #FFE58A;
+    cursor: pointer;
+    font-size: 35px;
+    color: #594515;
+    background: linear-gradient(145deg, #FFE978, #FFC928);
+    box-shadow: 0 15px 35px rgba(210, 153, 0, .25),
+                inset 0 5px 12px rgba(255,255,255,.55);
+    transition: .4s;
+}
+
+#musicButton:hover {
+    transform: scale(1.12) rotate(8deg);
+    background: linear-gradient(145deg, #FFF1A6, #FFD93D);
+}
+
+#musicButton.playing {
+    animation: musicPulse 1.5s infinite;
+}
+
+@keyframes musicPulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 201, 40, .55);
+    }
+    70% {
+        box-shadow: 0 0 0 30px rgba(255, 201, 40, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 201, 40, 0);
+    }
+}
+
+/* 11. FALLING BABY CHICKS 🐤 */
+.duck,
+.blossom {
     position: fixed;
     top: -60px;
-    z-index: 999;
+    width: 34px;
+    height: 34px;
+    z-index: 1000;
     pointer-events: none;
     user-select: none;
+    opacity: .95;
     animation: duckFall linear forwards;
+}
+
+.duck::before,
+.blossom::before {
+    content: "🐤";
+    display: block;
+    font-size: 30px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 3px rgba(120, 85, 0, .18));
 }
 
 @keyframes duckFall {
     0% {
         transform: translateY(-60px) rotate(0deg);
     }
-
     50% {
         transform: translateY(50vh) rotate(180deg);
     }
-
     100% {
         transform: translateY(110vh) rotate(360deg);
     }
 }
 
+/* 12. SCROLL REVEAL */
+section.fade {
+    opacity: 0;
+    transform: translateY(80px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+section.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 13. SECRET MESSAGE */
+.secret {
+    margin-top: 80px;
+    text-align: center;
+}
+
+.secret button,
+button {
+    font-family: inherit;
+}
+
+.secret button {
+    padding: 18px 35px;
+    border: 2px solid #FFE58A;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: 600;
+    color: #594515;
+    background: linear-gradient(135deg, #FFD93D, #FFF0A6);
+    box-shadow: 0 10px 25px rgba(210, 153, 0, .18);
+    transition: .4s;
+}
+
+.secret button:hover {
+    transform: scale(1.08);
+    background: #FFE77A;
+}
+
+.secretMessage {
+    max-width: 700px;
+    margin-top: 30px;
+    color: var(--text);
+    font-size: 28px;
+    line-height: 2;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .8s;
+}
+
+.secretMessage.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 14. IMAGE POPUP */
+.imageViewer {
+    position: fixed;
+    inset: 0;
+    background: rgba(50, 38, 10, .78);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.imageViewer img {
+    max-width: 85%;
+    max-height: 85%;
+    border: 8px solid #FFFDF2;
+    border-radius: 25px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .35);
+    animation: imageOpen .5s ease;
+}
+
+@keyframes imageOpen {
+    from {
+        transform: scale(.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 15. SPARKLES */
+.sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #FFD93D;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(255, 201, 40, .8);
+    pointer-events: none;
+    animation: sparkleFade 1s forwards;
+}
+
+@keyframes sparkleFade {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px) scale(0);
+        opacity: 0;
+    }
+}
+
+/* 16. FLOATING HEARTS */
+.heart {
+    position: fixed;
+    color: #F4B400;
+    font-size: 25px;
+    pointer-events: none;
+    animation: heartFloat 2s ease forwards;
+}
+
+@keyframes heartFloat {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-150px) scale(1.8);
+        opacity: 0;
+    }
+}
+
+/* 17. OPENING SCREEN */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #FFD93D, #FFF0A6, #FFFDF2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 5000;
+    transition: opacity 1.5s ease, visibility 1.5s;
+}
+
+.loader h1 {
+    color: #9A6800;
+    font-size: 50px;
+    margin-top: 25px;
+}
+
+.loader p {
+    color: #806A35;
+    font-size: 25px;
+    opacity: .95;
+}
+
+.loader-heart {
+    font-size: 100px;
+    filter: drop-shadow(0 8px 12px rgba(157, 117, 0, .2));
+    animation: heartBeat 1.5s ease-in-out infinite;
+}
+
+.loader-heart::before {
+    content: "🐤";
+}
+
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 18. LOVE LETTER */
+.letter-box {
+    width: 420px;
+    min-height: 300px;
+    position: relative;
+    cursor: pointer;
+    background: var(--surface-solid);
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    box-shadow: var(--shadow);
+}
+
+.letter-cover {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #FFD93D, #FFC928);
+    border: 2px solid #FFE58A;
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    color: #594515;
+    font-size: 45px;
+    z-index: 2;
+    transition: 1s;
+}
+
+.letter-content {
+    position: relative;
+    min-height: 300px;
+    background: #FFFDF2;
+    color: #594515;
+    padding: 40px;
+    border-radius: 25px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 1s;
+}
+
+.letter-content h2 {
+    color: #B77B00;
+}
+
+.letter-content p {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.letter-box.open .letter-cover {
+    transform: translateY(-170px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.letter-box.open .letter-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 19. TEXT SELECTION */
+::selection {
+    background: #FFD93D;
+    color: #594515;
+}
+
+/* 20. ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* 21. MOBILE RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    nav {
+        width: 90%;
+        padding: 12px 18px;
+        top: 15px;
+    }
+
+    nav h2 {
+        font-size: 20px;
+    }
+
+    nav ul {
+        display: none;
+    }
+
+    section {
+        padding: 100px 20px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        line-height: 1.1;
+    }
+
+    .hero p {
+        font-size: 17px;
+        line-height: 1.6;
+    }
+
+    .hero a {
+        padding: 15px 30px;
+        font-size: 15px;
+    }
+
+    section h2 {
+        font-size: 38px;
+        margin-bottom: 30px;
+    }
+
+    .letter-box {
+        width: 90%;
+        max-width: 380px;
+        min-height: 250px;
+    }
+
+    .letter-cover {
+        font-size: 35px;
+    }
+
+    .letter-content {
+        width: 100%;
+        padding: 25px;
+    }
+
+    .letter-content h2 {
+        font-size: 28px;
+    }
+
+    .letter-content p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .letter-box.open .letter-cover {
+        transform: translateY(-120px);
+    }
+
+    .gallery {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .gallery img {
+        width: 90%;
+        height: auto;
+        max-height: 400px;
+    }
+
+    #promise p {
+        font-size: 18px;
+        padding: 25px;
+        line-height: 1.8;
+    }
+
+    #ending h1 {
+        font-size: 50px;
+    }
+
+    #ending p {
+        font-size: 20px;
+    }
+
+    #musicButton {
+        width: 100px;
+        height: 100px;
+        font-size: 28px;
+        margin-top: 35px;
+    }
+
+    .secret {
+        margin-top: 40px;
+    }
+
+    .secret button {
+        width: 90%;
+        font-size: 15px;
+        padding: 15px 20px;
+    }
+
+    .secretMessage {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    .loader-heart {
+        font-size: 70px;
+    }
+
+    .loader h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        margin-top: 20px;
+    }
+
+    .loader p {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    section h2 {
+        font-size: 32px;
+    }
+
+    .letter-cover {
+        font-size: 29px;
+    }
+}

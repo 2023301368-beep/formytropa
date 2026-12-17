@@ -29,7 +29,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const duck = document.createElement("div");
         duck.className = "duck";
-        duck.textContent = "🦆";
+        duck.textContent = "🐣";
         duck.setAttribute("aria-hidden", "true");
 
         const size = Math.random() * 18 + 22;
